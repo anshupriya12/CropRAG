@@ -1,0 +1,46 @@
+# Environment
+.env
+*.env
+
+# Data (large — never commit)
+data/raw/
+data/processed/
+data/chromadb/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+croprag_env/
+.claude/
+
+# Model cache (large files)
+*.pkl
+*.npy
+*.bin
+
+# Logs
+*.log
+logs/
+
+# Groq / API keys
+.env.local
+config/secrets.py

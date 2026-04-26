@@ -1,0 +1,57 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  CropRAG — Central Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+dataset:
+  season: "spring"                 # only spring subset (~20 K patches)
+  patch_size: 256
+  s1_bands: ["VV", "VH"]
+  s2_bands: ["B1","B2","B3","B4","B5","B6","B7","B8","B8A","B9","B10","B11","B12"]
+  # IGBP class IDs that represent crops
+  crop_classes: [12, 14]           # Croplands, Cropland/Natural Veg Mosaics
+  max_patches: 20000               # cap for memory safety
+
+igbp_classes:
+  1:  "Evergreen Needleleaf Forests"
+  2:  "Evergreen Broadleaf Forests"
+  3:  "Deciduous Needleleaf Forests"
+  4:  "Deciduous Broadleaf Forests"
+  5:  "Mixed Forests"
+  6:  "Closed Shrublands"
+  7:  "Open Shrublands"
+  8:  "Woody Savannas"
+  9:  "Savannas"
+  10: "Grasslands"
+  11: "Permanent Wetlands"
+  12: "Croplands"
+  13: "Urban and Built-up Lands"
+  14: "Cropland/Natural Vegetation Mosaics"
+  15: "Permanent Snow and Ice"
+  16: "Barren"
+  17: "Water Bodies"
+
+features:
+  # Vegetation indices computed from S2
+  vegetation_indices: ["NDVI", "EVI", "SAVI", "NDWI"]
+  # SAR features from S1
+  sar_features: ["VV_mean", "VH_mean", "VV_std", "VH_std", "VV_VH_ratio"]
+  # Aggregate stats per S2 band (mean only to save memory)
+  s2_stats: ["mean"]
+  # Final fused vector dimension = 4 veg-idx + 5 SAR + 13 S2 = 22 features
+  vector_dim: 22
+
+embedding:
+  model: "all-MiniLM-L6-v2"       # 384-dim, fits comfortably in 4 GB GPU
+  batch_size: 32
+  device: "auto"                   # auto-detects CUDA/CPU
+
+chromadb:
+  collection_name: "croprag_patches"
+  distance_metric: "cosine"
+
+rag:
+  top_k: 5
+  rerank: true                     # cross-encoder reranking
+  gemini_model: "gemini-2.0-flash"
+  temperature: 0.2
+  max_output_tokens: 1024
