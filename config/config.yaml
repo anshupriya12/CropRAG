@@ -32,13 +32,13 @@ igbp_classes:
 
 features:
   # Vegetation indices computed from S2
-  vegetation_indices: ["NDVI", "EVI", "SAVI", "NDWI"]
+  vegetation_indices: ["NDVI", "EVI", "NDWI"]
   # SAR features from S1
-  sar_features: ["VV_mean", "VH_mean", "VV_std", "VH_std", "VV_VH_ratio"]
-  # Aggregate stats per S2 band (mean only to save memory)
-  s2_stats: ["mean"]
-  # Final fused vector dimension = 4 veg-idx + 5 SAR + 13 S2 = 22 features
-  vector_dim: 22
+  sar_features: ["VV_mean", "VH_mean", "VV_VH_ratio"]
+  # S2 optical band means used
+  optical_bands: ["Blue", "Green", "Red", "NIR", "SWIR1", "SWIR2"]
+  # Final fused vector dimension = 3 veg-idx + 3 SAR + 6 optical = 12 features
+  vector_dim: 12
 
 embedding:
   model: "all-MiniLM-L6-v2"       # 384-dim, fits comfortably in 4 GB GPU

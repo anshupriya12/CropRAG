@@ -13,9 +13,10 @@ Phase 1 — Data Sources (SEN12MS)
   └── MODIS LC         → IGBP 17-class labels
 
 Phase 2 — Feature Extraction
-  ├── SAR features      → VV_mean, VH_mean, VV/VH ratio, std
-  ├── Vegetation indices→ NDVI, EVI, SAVI, NDWI
-  └── Fused vector      → 22-dim per patch
+  ├── SAR features      → VV_mean, VH_mean, VV/VH ratio  (dB, linear ratio)
+  ├── Vegetation indices→ NDVI, EVI, NDWI
+  ├── Optical bands     → Blue, Green, Red, NIR, SWIR1, SWIR2 (S2 reflectance)
+  └── Fused vector      → 12-dim per patch
 
 Phase 3 — Knowledge Base (ChromaDB)
   ├── Patch collection  → one doc per SEN12MS patch (embedded)
@@ -109,20 +110,22 @@ CropRAG/
 
 ---
 
-## Feature Vector (22-dim)
+## Feature Vector (12-dim)
 
 | # | Feature | Source | Description |
 |---|---------|--------|-------------|
 | 0 | NDVI | S2 | (NIR−Red)/(NIR+Red) |
-| 1 | EVI  | S2 | Enhanced Vegetation Index |
-| 2 | SAVI | S2 | Soil-Adjusted VI |
-| 3 | NDWI | S2 | Water content index |
-| 4 | VV_mean | S1 | Mean VV backscatter (dB) |
-| 5 | VV_std  | S1 | VV spatial variability |
-| 6 | VH_mean | S1 | Mean VH backscatter (dB) |
-| 7 | VH_std  | S1 | VH spatial variability |
-| 8 | VV/VH ratio | S1 | Linear domain ratio |
-| 9-21 | S2 B1-B12+B8a mean | S2 | Per-band mean reflectance |
+| 1 | EVI | S2 | 2.5·(NIR−Red)/(NIR+6R−7.5B+1) |
+| 2 | NDWI | S2 | (Green−NIR)/(Green+NIR) |
+| 3 | VV_mean | S1 | Mean VV backscatter (dB), clipped [−35, +5] |
+| 4 | VH_mean | S1 | Mean VH backscatter (dB), clipped [−45, 0] |
+| 5 | VV/VH ratio | S1 | Linear domain ratio, clipped [0, 50] |
+| 6 | Blue mean | S2 | B02 spatial mean (reflectance 0–1) |
+| 7 | Green mean | S2 | B03 spatial mean |
+| 8 | Red mean | S2 | B04 spatial mean |
+| 9 | NIR mean | S2 | B08 spatial mean |
+| 10 | SWIR1 mean | S2 | B11 spatial mean |
+| 11 | SWIR2 mean | S2 | B12 spatial mean |
 
 ---
 
